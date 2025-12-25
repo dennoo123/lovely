@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dennis & Partner | The Birthday Celebration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --midnight: #0a0e14;
+      --slate: #161b22;
+      --glass-border: 1px solid rgba(212, 175, 55, 0.3);
+      --text-main: #e0e0e0;
+      --serif: 'Playfair Display', serif;
+      --sans: 'Montserrat', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body, html {
+      margin: 0; padding: 0;
+      font-family: var(--sans);
+      background-color: var(--midnight);
+      color: var(--text-main);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    section {
+      position: relative;
+      padding: 120px 10%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .glide-hero {
+      height: 100vh;
+      background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1530103043960-ef38714abb15?q=80&w=2000&auto=format&fit=crop');
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay-card {
+      background: rgba(10, 14, 20, 0.8);
+      backdrop-filter: blur(15px);
+      padding: 60px;
+      border: var(--glass-border);
+      max-width: 850px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    }
+
+    .image-spacer {
+      height: 70vh;
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* New Memory Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+      margin: 40px 0;
+    }
+    .photo-item {
+      border: var(--glass-border);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1/1;
+    }
+    .photo-item img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* New Video Box */
+    .video-container {
+      width: 100%;
+      max-width: 900px;
+      border: var(--glass-border);
+      border-radius: 15px;
+      overflow: hidden;
+      margin: 40px 0;
+    }
+    video { width: 100%; display: block; }
+
+    h1 { font-family: var(--serif); font-size: clamp(2.5rem, 8vw, 5.5rem); margin: 0; line-height: 1.1; }
+    h2 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.5rem); color: var(--gold); margin-bottom: 20px; }
+    .gold-label { color: var(--gold); text-transform: uppercase; letter-spacing: 7px; font-size: 0.85rem; margin-bottom: 25px; display: block; font-weight: 600; }
+    
+    .content-box {
+      background: #0d1117;
+      padding: 60px 40px;
+      border: var(--glass-border);
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .itinerary-list { text-align: left; margin-top: 40px; max-width: 600px; }
+    .event-item { padding-bottom: 35px; border-left: 1px solid var(--gold); padding-left: 30px; position: relative; }
+    .event-item::after {
+      content: ''; position: absolute; left: -6px; top: 0;
+      width: 11px; height: 11px; background: var(--gold); border-radius: 50%;
+    }
+
+    .music-control { position: fixed; bottom: 30px; right: 30px; z-index: 1000; }
+    .music-toggle {
+      width: 65px; height: 65px; border-radius: 50%; border: var(--glass-border);
+      background: rgba(22, 27, 34, 0.9); color: var(--gold); font-size: 1.4rem; cursor: pointer;
+    }
+
+    .timer-item span { display: block; font-size: 3.5rem; font-family: var(--serif); color: var(--gold); }
+    .cta-button {
+      padding: 18px 50px; background: var(--gold); color: var(--midnight);
+      text-transform: uppercase; letter-spacing: 3px; font-weight: 700; border: none; cursor: pointer;
+    }
+
+    [data-reveal] { opacity: 0; transform: translateY(60px); transition: 1.4s cubic-bezier(0.2, 1, 0.3, 1); }
+    .active[data-reveal] { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div class="music-control">
+    <button class="music-toggle" id="musicToggle">🎵</button>
+  </div>
+
+  <header class="glide-hero">
+    <div class="overlay-card" data-reveal>
+      <span class="gold-label">Join us for the Celebration of</span>
+      <h1>Dennis & Dorris a.k.a the D'S😂😎</h1>
+      <p style="margin-top:25px; font-style: italic; font-family: var(--serif);">“A decade of memories, a lifetime of joy.”</p>
+      <div class="gold-label" style="margin-top:30px; letter-spacing: 10px;">12 . 28 . 2025</div>
+    </div>
+  </header>
+
+  <section>
+    <div data-reveal>
+      <span class="gold-label">The Event Begins In</span>
+      <div style="display: flex; gap: 30px; justify-content: center;" id="timer">
+        <div class="timer-item"><span id="days">00</span><div class="timer-label">Days</div></div>
+        <div class="timer-item"><span id="hours">00</span><div class="timer-label">Hours</div></div>
+        <div class="timer-item"><span id="mins">00</span><div class="timer-label">Mins</div></div>
+        <div class="timer-item"><span id="secs">00</span><div class="timer-label">Secs</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="image-spacer" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=2000');">
+    <div style="background: rgba(0,0,0,0.4); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+      <h2 style="color: white; letter-spacing: 10px; text-transform: uppercase;">The Menu</h2>
+    </div>
+  </div>
+
+ 
+
+  <section>
+    <div data-reveal>
+      <span class="gold-label">Special Highlight</span>
+      <h2>Featured Reel</h2>
+      <div class="video-container">
+          <video controls playsinline><source src="video.mp4" type="video/mp4"></video>
+      </div>
+    </div>
+  </section>
+
+  <div class="image-spacer" style="background-image: url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=2000');"></div>
+
+  <section style="background: #0d1117;">
+    <div class="content-box" data-reveal>
+      <span class="gold-label">The Evening</span>
+      <h2>Itinerary</h2>
+      <div class="itinerary-list">
+        <div class="event-item"><strong>Champagne Reception</strong><p>Welcome cocktails and floral ambiance at keja ya dennoo, Moi University.</p></div>
+        <div class="event-item"><strong>Gala Dinner</strong><p>A curated five-course culinary experience under the stars.</p></div>
+        <div class="event-item"><strong>Dancing & Revelry</strong><p>Celebrating the night away with toasts and music.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div data-reveal>
+      <span class="gold-label">Gift Registry</span>
+      <h2>A Token of Love</h2>
+      <p style="margin-bottom: 50px;">Your presence is our most cherished gift. For those who wish to offer more, we have simplified the process below.</p>
+      
+      <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+        <div class="registry-card">
+          <strong style="color: var(--gold); font-size: 1.2rem;">M-Pesa Contribution</strong>
+          <p>Direct digital gift</p>
+          <div style="font-size: 1.8rem; color: white; font-weight: 700; margin: 20px 0;">0705 891 604</div>
+          <small style="color: var(--gold); font-weight: 600;">Recipient: Dennis</small>
+        </div>
+        
+        <div class="registry-card">
+          <strong style="color: var(--gold); font-size: 1.2rem;">Our Wishlist</strong>
+          <p>Usikue hivo😂 weka ata ka 10 bob 🥲</p>
+          <a href="#" class="cta-button" style="margin-top: 25px; padding: 12px 25px; font-size: 0.75rem;">View Online</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #0d1117;">
+    <div class="content-box" data-reveal style="background: var(--slate);">
+      <span class="gold-label">Response Required</span>
+      <h2>Will You Join Us?</h2>
+      <form id="rsvpForm">
+        <input type="text" id="name" placeholder="YOUR FULL NAME" required style="width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding: 15px 0; margin-bottom: 35px; color: white; outline: none;">
+        <button type="submit" class="cta-button" style="width: 100%;">Confirm Attendance</button>
+      </form>
+      <div id="confirmation" style="margin-top: 25px; color: var(--gold); font-weight: 600;"></div>
+    </div>
+  </section>
+
+  <audio id="ambientAudio" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+  <script>
+    // Reveal Scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+    // Countdown
+    const partyDate = new Date("December 28, 2025 19:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const dist = partyDate - now;
+      document.getElementById("days").textContent = String(Math.max(0, Math.floor(dist / (1000 * 60 * 60 * 24)))).padStart(2, '0');
+      document.getElementById("hours").textContent = String(Math.max(0, Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)))).padStart(2, '0');
+      document.getElementById("mins").textContent = String(Math.max(0, Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60)))).padStart(2, '0');
+      document.getElementById("secs").textContent = String(Math.max(0, Math.floor((dist % (1000 * 60)) / 1000))).padStart(2, '0');
+    }, 1000);
+
+    // Audio Logic
+    const mToggle = document.getElementById('musicToggle');
+    const player = document.getElementById('ambientAudio');
+    let isPlaying = false;
+    mToggle.addEventListener('click', () => {
+      if (!isPlaying) { player.play(); mToggle.textContent = '⏸'; }
+      else { player.pause(); mToggle.textContent = '🎵'; }
+      isPlaying = !isPlaying;
+    });
+
+    // RSVP Logic
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('confirmation').textContent = "Response received. See you soon!";
+    });
+  </script>
+</body>
+</html>
